@@ -4,5 +4,9 @@
     <mapping directory="" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/ud3/Ejercicio3.5" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/ud3/biblioteca3" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ud4/CRUDAlumnos" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ud4/Huerto" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ud5/AgendaDeContactos" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/udPractica/practicaServidorPreExamen" vcs="Git" />
   </component>
 </project>
