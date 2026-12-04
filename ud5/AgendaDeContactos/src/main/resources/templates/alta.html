@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de alta</title>
+</head>
+<body>
+    <header>
+        <h1>FORMULARIO DE ALTA</h1>
+    </header>
+    <main>
+        <form method="post" th:action="@{/contactos/nuevo}" th:object="${contacto}">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" />
+            <p th:errors="*{nombre}"></p>
+
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" />
+            <p th:errors="*{email}"></p>
+
+            <label for="telefono">Telefono *</label>
+            <input type="number" id="telefono" name="telefono" />
+            <p th:errors="*{telefono}"></p>
+
+            <label for="favorito">Favorito *</label>
+            <input id="favorito" name="favorito" type="checkbox" />
+
+          <button type="submit">Guardar</button>
+        </form>
+        <a th:href="@{/contactos}">Cancelar</a>
+    </main>
+</body>
+</html>

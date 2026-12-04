@@ -1,0 +1,442 @@
+/* ==========================================================
+   EL HUERTO DE BATE GALÁCTICO
+   Tema neón amarillo + turquesa · estilo Plants vs. Zombies
+   Colocar en: src/main/resources/static/css/estilos.css
+   ========================================================== */
+
+:root {
+    --neon-amarillo: #fff200;
+    --neon-turquesa: #00f5d4;
+    --turquesa-oscuro: #04564c;
+    --fondo: #050d16;
+    --hoja: #2fd16a;
+    --hoja-oscura: #12803f;
+    --maceta: #c8602e;
+    --maceta-clara: #e5844a;
+    --tierra: #3b2410;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+    color: #eafffb;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(0, 245, 212, 0.20), transparent 60%),
+        linear-gradient(rgba(0, 245, 212, 0.06) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(90deg, rgba(0, 245, 212, 0.06) 1px, transparent 1px) 0 0 / 40px 40px,
+        var(--fondo);
+}
+
+/* ---------- Cabecera ---------- */
+
+body > header {
+    text-align: center;
+    padding: 36px 16px 22px;
+}
+
+body > header h1 {
+    margin: 0;
+    display: inline-block;
+    padding: 0 0 14px;
+    font-size: clamp(1.4rem, 4vw, 2.6rem);
+    letter-spacing: 0.12em;
+    color: var(--neon-amarillo);
+    text-shadow:
+        0 0 6px var(--neon-amarillo),
+        0 0 18px rgba(255, 242, 0, 0.7),
+        0 0 42px rgba(255, 242, 0, 0.4);
+    border-bottom: 3px solid var(--neon-turquesa);
+    box-shadow: 0 10px 22px -12px var(--neon-turquesa);
+}
+
+main {
+    flex: 1;
+    padding: 10px 20px 30px;
+}
+
+/* ---------- Mensajes ---------- */
+
+.mensaje,
+.error {
+    max-width: 700px;
+    margin: 0 auto 26px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.mensaje {
+    color: var(--neon-turquesa);
+    border: 2px solid var(--neon-turquesa);
+    background: rgba(0, 245, 212, 0.08);
+    box-shadow: 0 0 16px rgba(0, 245, 212, 0.5), inset 0 0 12px rgba(0, 245, 212, 0.15);
+}
+
+.error {
+    color: #ff7a93;
+    border: 2px solid #ff4d6d;
+    background: rgba(255, 77, 109, 0.08);
+    box-shadow: 0 0 16px rgba(255, 77, 109, 0.5);
+}
+
+/* ==========================================================
+   LISTA DE PLANTAS (index.html)
+   Cada fila de la tabla se convierte en una planta en su maceta
+   ========================================================== */
+
+.huerto,
+.huerto tbody {
+    display: block;
+}
+
+.huerto tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 56px 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Fila de títulos: leyenda neón */
+.cabecera {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.cabecera th {
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--neon-turquesa);
+    border: 2px solid var(--neon-turquesa);
+    border-radius: 999px;
+    text-shadow: 0 0 8px var(--neon-turquesa);
+    box-shadow: 0 0 10px rgba(0, 245, 212, 0.6), inset 0 0 8px rgba(0, 245, 212, 0.25);
+}
+
+/* Cada planta */
+.planta {
+    --petalo: var(--neon-amarillo);
+    --centro: #7a4a12;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 172px;
+    text-align: center;
+}
+
+/* Tallo y hojas */
+.planta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 140px;
+    height: 176px;
+    transform: translateX(-50%);
+    background:
+        radial-gradient(ellipse 26px 11px at 30% 72%, var(--hoja) 94%, transparent 100%) 0 0 / 100% 100% no-repeat,
+        radial-gradient(ellipse 26px 11px at 70% 56%, var(--hoja) 94%, transparent 100%) 0 0 / 100% 100% no-repeat,
+        radial-gradient(ellipse 18px 8px at 36% 40%, var(--hoja-oscura) 94%, transparent 100%) 0 0 / 100% 100% no-repeat,
+        radial-gradient(ellipse 18px 8px at 64% 86%, var(--hoja-oscura) 94%, transparent 100%) 0 0 / 100% 100% no-repeat,
+        linear-gradient(90deg, var(--hoja-oscura), var(--hoja) 55%, var(--hoja-oscura)) 50% 100% / 8px 138px no-repeat;
+    filter: drop-shadow(0 0 6px rgba(47, 209, 106, 0.6));
+}
+
+/* Flor */
+.planta::after {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    border-radius: 50%;
+    background: var(--centro);
+    box-shadow:
+        0 -24px 0 -3px var(--petalo),
+        0 24px 0 -3px var(--petalo),
+        24px 0 0 -3px var(--petalo),
+        -24px 0 0 -3px var(--petalo),
+        17px 17px 0 -3px var(--petalo),
+        -17px 17px 0 -3px var(--petalo),
+        17px -17px 0 -3px var(--petalo),
+        -17px -17px 0 -3px var(--petalo);
+    filter: drop-shadow(0 0 7px var(--petalo));
+    animation: brillo 3s ease-in-out infinite;
+}
+
+/* Variedades de flor (la primera fila es la cabecera) */
+.planta:nth-child(4n + 2) {
+    --petalo: var(--neon-amarillo);
+    --centro: #7a4a12;
+}
+
+.planta:nth-child(4n + 3) {
+    --petalo: var(--neon-turquesa);
+    --centro: var(--neon-amarillo);
+}
+
+.planta:nth-child(4n + 4) {
+    --petalo: #a6fff1;
+    --centro: #ffb800;
+}
+
+.planta:nth-child(4n + 5) {
+    --petalo: #ffe94d;
+    --centro: var(--neon-turquesa);
+}
+
+@keyframes brillo {
+    0%, 100% { filter: drop-shadow(0 0 4px var(--petalo)); }
+    50%      { filter: drop-shadow(0 0 11px var(--petalo)); }
+}
+
+/* Maceta con el nombre */
+.planta-nombre {
+    position: relative;
+    z-index: 1;
+    width: 150px;
+    padding: 24px 14px 22px;
+    background: linear-gradient(180deg, var(--maceta-clara) 0 14px, var(--maceta) 14px);
+    clip-path: polygon(0 0, 100% 0, 100% 14px, 90% 100%, 10% 100%, 0 14px);
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 1px 0 #7a3410;
+}
+
+.planta-ejemplares {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--neon-turquesa);
+    text-shadow: 0 0 8px rgba(0, 245, 212, 0.8);
+}
+
+.planta-ejemplares::before {
+    content: "Ejemplares: ";
+    color: #eafffb;
+    font-weight: 400;
+    text-shadow: none;
+}
+
+.planta-cosechar {
+    margin-top: 10px;
+}
+
+.planta-cosechar form {
+    margin: 0;
+}
+
+/* Botones neón */
+.boton-cosechar {
+    padding: 9px 22px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    color: var(--neon-amarillo);
+    background: transparent;
+    border: 2px solid var(--neon-amarillo);
+    border-radius: 999px;
+    text-shadow: 0 0 6px var(--neon-amarillo);
+    box-shadow: 0 0 10px rgba(255, 242, 0, 0.6), inset 0 0 8px rgba(255, 242, 0, 0.2);
+    transition: transform 0.15s, background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.boton-cosechar:hover,
+.boton-cosechar:focus-visible {
+    color: var(--fondo);
+    background: var(--neon-amarillo);
+    text-shadow: none;
+    box-shadow: 0 0 22px var(--neon-amarillo), 0 0 44px rgba(255, 242, 0, 0.5);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.boton-cosechar:active {
+    transform: translateY(0);
+}
+
+/* Pie */
+body > footer {
+    padding: 22px 16px 40px;
+    text-align: center;
+}
+
+.boton-nueva {
+    display: inline-block;
+    padding: 13px 30px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    color: var(--neon-turquesa);
+    border: 2px solid var(--neon-turquesa);
+    border-radius: 999px;
+    text-shadow: 0 0 8px var(--neon-turquesa);
+    box-shadow: 0 0 14px rgba(0, 245, 212, 0.65), inset 0 0 10px rgba(0, 245, 212, 0.25);
+    transition: transform 0.15s, background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.boton-nueva:hover,
+.boton-nueva:focus-visible {
+    color: var(--fondo);
+    background: var(--neon-turquesa);
+    text-shadow: none;
+    box-shadow: 0 0 24px var(--neon-turquesa), 0 0 50px rgba(0, 245, 212, 0.5);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* ==========================================================
+   FORMULARIO (nueva.html): sobre de semillas
+   ========================================================== */
+
+.pagina-nueva main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.sobre {
+    position: relative;
+    width: min(340px, 92vw);
+    margin: 20px auto 50px;
+    padding: 222px 26px 30px;
+    color: var(--turquesa-oscuro);
+    background: linear-gradient(180deg, #fff9c9, #ffe56b);
+    border: 4px solid var(--neon-amarillo);
+    border-radius: 6px 6px 16px 16px;
+    box-shadow:
+        0 0 0 3px var(--fondo),
+        0 0 28px rgba(255, 242, 0, 0.6),
+        0 0 64px rgba(0, 245, 212, 0.3);
+    transform: rotate(-1.2deg);
+}
+
+/* Borde superior ondulado del sobre */
+.sobre::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 16px;
+    border-radius: 2px 2px 0 0;
+    background: repeating-linear-gradient(90deg, var(--neon-turquesa) 0 10px, #00b8a0 10px 20px);
+    box-shadow: 0 2px 10px rgba(0, 245, 212, 0.7);
+}
+
+/* Ventana con la ilustración de la planta */
+.sobre::before {
+    content: "";
+    position: absolute;
+    top: 32px;
+    left: 20px;
+    right: 20px;
+    height: 164px;
+    border: 4px solid var(--neon-turquesa);
+    border-radius: 10px;
+    box-shadow: 0 0 14px rgba(0, 245, 212, 0.8), inset 0 0 18px rgba(0, 0, 0, 0.5);
+    background:
+        /* centro de la flor */
+        radial-gradient(circle 14px at 50% 40%, #7a4a12 96%, transparent 100%),
+        /* pétalos */
+        radial-gradient(circle 13px at 50% calc(40% - 22px), var(--neon-amarillo) 96%, transparent 100%),
+        radial-gradient(circle 13px at 50% calc(40% + 22px), var(--neon-amarillo) 96%, transparent 100%),
+        radial-gradient(circle 13px at calc(50% - 22px) 40%, var(--neon-amarillo) 96%, transparent 100%),
+        radial-gradient(circle 13px at calc(50% + 22px) 40%, var(--neon-amarillo) 96%, transparent 100%),
+        radial-gradient(circle 13px at calc(50% - 16px) calc(40% - 16px), var(--neon-amarillo) 96%, transparent 100%),
+        radial-gradient(circle 13px at calc(50% + 16px) calc(40% - 16px), var(--neon-amarillo) 96%, transparent 100%),
+        radial-gradient(circle 13px at calc(50% - 16px) calc(40% + 16px), var(--neon-amarillo) 96%, transparent 100%),
+        radial-gradient(circle 13px at calc(50% + 16px) calc(40% + 16px), var(--neon-amarillo) 96%, transparent 100%),
+        /* hojas */
+        radial-gradient(ellipse 26px 10px at 36% 80%, var(--hoja) 94%, transparent 100%),
+        radial-gradient(ellipse 26px 10px at 64% 68%, var(--hoja) 94%, transparent 100%),
+        /* tallo */
+        linear-gradient(90deg, var(--hoja-oscura), var(--hoja), var(--hoja-oscura)) 50% 100% / 9px 100px no-repeat,
+        /* tierra */
+        linear-gradient(0deg, var(--tierra) 0 14px, transparent 14px),
+        /* cielo */
+        linear-gradient(180deg, #062b3a, #0b6a6e);
+}
+
+.sobre label {
+    display: block;
+    margin: 16px 0 6px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.sobre br {
+    display: none;
+}
+
+.sobre input {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--fondo);
+    background: #fffdf0;
+    border: 3px solid #00bfa5;
+    border-radius: 8px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.sobre input:focus {
+    outline: none;
+    border-color: var(--neon-turquesa);
+    box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.35), 0 0 16px var(--neon-turquesa);
+}
+
+.sobre button {
+    display: block;
+    width: 100%;
+    margin-top: 26px;
+    padding: 13px;
+    font: inherit;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    color: var(--neon-amarillo);
+    background: var(--fondo);
+    border: 3px solid var(--neon-turquesa);
+    border-radius: 10px;
+    text-shadow: 0 0 8px var(--neon-amarillo);
+    box-shadow: 0 0 14px rgba(0, 245, 212, 0.7);
+    transition: transform 0.15s, background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.sobre button:hover,
+.sobre button:focus-visible {
+    color: var(--fondo);
+    background: var(--neon-turquesa);
+    text-shadow: none;
+    box-shadow: 0 0 26px var(--neon-turquesa);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .planta::after {
+        animation: none;
+    }
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crear nueva planta</title>
+    <link rel="stylesheet" href="/estilos.css">
+</head>
+<body class="pagina-nueva">
+    <header>
+        <h1>FORMULARIO DE REGISTRO DE PLANTA: </h1>
+    </header>
+    <main>
+        <form class="sobre" th:method="post" th:action="@{/plantas/nueva}" th:object="${nuevaPlanta}">
+                <label for="nombre">NOMBRE DE LA PLANTA: </label>
+                <input type="text" name="nombre" id="nombre" />
+                <br />
+                <label for="ejemplares">NÚMERO DE EJEMPLARES</label>
+                <input type="number" name="ejemplares" id="ejemplares" />
+
+                <button type="submit">CONFIRMAR</button>
+        </form>
+    </main>
+</body>
+</html>
