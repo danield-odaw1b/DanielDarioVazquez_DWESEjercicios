@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('Comprobar')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main>
+    <h1>Comprobar las entidades</h1>
+    <p class="sub" th:text="${correctas} + ' de ' + ${#lists.size(comprobaciones)} + ' comprobaciones correctas'"></p>
+
+    <table>
+        <thead>
+            <tr><th>Entidad</th><th>Comprobación</th><th>Esperado</th><th>Obtenido</th><th></th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${comprobaciones}">
+                <td th:text="${c.grupo}"></td>
+                <td>
+                    <span th:text="${c.descripcion}"></span><br>
+                    <span class="mono detalle" th:text="${c.consulta}"></span>
+                </td>
+                <td th:text="${c.esperado}"></td>
+                <td>
+                    <span th:if="${c.error == null}" th:text="${c.obtenido}"></span>
+                    <span th:if="${c.error != null}" class="detalle" th:text="${c.error}"></span>
+                </td>
+                <td>
+                    <span th:if="${c.correcta}" class="si">✓</span>
+                    <span th:unless="${c.correcta}" class="no">✗</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

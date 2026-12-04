@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class ComprobacionController {
 
-    private static final String DOMINIO = "com.dwes.protectora.domain.";
+    private static final String DOMINIO = "com.dwes.protectora.model.";
 
     @PersistenceContext
     private EntityManager entityManager;
