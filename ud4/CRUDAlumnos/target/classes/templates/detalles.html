@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalles alumno</title>
+    <link rel="stylesheet" href="/estilos.css" />
+</head>
+<body>
+    <header>
+        <h1 th:text="${alumno.nombre}"></h1>
+    </header>
+    <main>
+        <p th:text="'Id: ' + ${alumno.id}"></p>
+        <p th:text="'Edad: ' + ${alumno.edad}"></p>
+        <p th:text="'Usuario: ' + ${alumno.nombreUsuario}"></p>
+        <p th:text="'Estado: ' + ${alumno.activo}? activo : inactivo"></p>
+    </main>
+    <footer>
+        <a th:href="@{/alumnos}">Volver al listado</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de alumnos</title>
+    <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+    <header>
+        <h1>Alumnos</h1>
+    </header>
+    <main>
+        <a th:href="@{/alumnos/nuevo}">Nuevo alumno</a>
+        <p th:if="${mensaje != null}" th:text="${mensaje}"></p>
+        <span th:if="${lista.isEmpty()}">No hay alumnos que mostrar</span>
+        <form th:method="get" th:action="@{/alumnos}">
+            <label th:for="busqueda">El nombre contiene:</label>
+            <input type="text" id="busqueda" name="busqueda" />
+            <button type="submit">Buscar</button>
+        </form>
+        <table  th:unless="${lista.isEmpty()}">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+                <th>Modificar</th>
+            </tr>
+            <tr th:each="alumno : ${lista}" th:classappend="${!alumno.activo} ? 'inactivo'">
+                <td th:text="${alumno.id}"></td>
+                <td th:text="${alumno.nombre}"></td>
+                <td th:text="${alumno.activo}? Activo : Inactivo"></td>
+                <td>
+                    <a th:href="@{/alumnos/{id}(id = ${alumno.id})}">Ver</a>
+                    <form method="post" th:action="@{/alumnos/{id}/activar(id = ${alumno.id})}">
+                        <button type="submit">Activar</button>
+                    </form>
+                    <form method="post" th:action="@{/alumnos/{id}/desactivar(id = ${alumno.id})}">
+                        <button type="submit">Desactivar</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="post" th:action="@{/alumnos/{id}/eliminar(id = ${alumno.id})}">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                    <a th:href="@{/alumnos/{id}/editar(id = ${alumno.id})}">Editar</a>
+                </td>
+            </tr>
+        </table>
+    </main>
+    <footer>
+        <a th:href="@{/}">Volver al inicio</a>
+    </footer>
+</body>
+</html>

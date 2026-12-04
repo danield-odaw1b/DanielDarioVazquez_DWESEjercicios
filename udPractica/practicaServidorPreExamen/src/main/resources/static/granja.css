@@ -1,0 +1,208 @@
+/* ===== Tipografía redondita ===== */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+:root {
+    --verde-hierba: #6aa84f;
+    --verde-oscuro: #3d6b2a;
+    --marron-madera: #8b5a2b;
+    --marron-oscuro: #5e3a1a;
+    --amarillo-paja: #f6d365;
+    --crema: #fff8e1;
+    --rojo-granero: #c0392b;
+    --cielo: #bfe6ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Fredoka', 'Arial Rounded MT Bold', 'Varela Round', 'Comic Sans MS', sans-serif;
+    color: var(--marron-oscuro);
+    /* cielo arriba, hierba abajo */
+    background: linear-gradient(to bottom, var(--cielo) 0%, var(--cielo) 60%, var(--verde-hierba) 60%, var(--verde-oscuro) 100%);
+    background-attachment: fixed;
+}
+
+/* ===== Cabecera: el cartel de madera ===== */
+header {
+    background: var(--marron-madera);
+    border-bottom: 8px solid var(--marron-oscuro);
+    padding: 20px 10px;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--amarillo-paja);
+    text-shadow: 3px 3px 0 var(--marron-oscuro);
+    text-align: center;
+}
+
+/* ===== Contenido principal ===== */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px 30px;
+    background: var(--crema);
+    border: 6px solid var(--marron-madera);
+    border-radius: 30px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+main h2 {
+    margin: 20px 0 15px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--verde-oscuro);
+    text-align: center;
+}
+
+/* ===== Formulario ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 25px;
+}
+
+label {
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+input[type="text"] {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    text-align: center;
+    color: var(--marron-oscuro);
+    background: #fff;
+    border: 3px solid var(--verde-hierba);
+    border-radius: 999px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: var(--amarillo-paja);
+    box-shadow: 0 0 0 4px rgba(246, 211, 101, 0.5);
+}
+
+button {
+    margin-top: 10px;
+    padding: 12px 28px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--rojo-granero);
+    border: none;
+    border-bottom: 5px solid #8e2a1f;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+}
+
+button:hover {
+    background: #d9473a;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
+/* Mensajes de error de validación */
+span[th\:errors],
+form span {
+    color: var(--rojo-granero);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* ===== Listado de animales ===== */
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    display: block;
+    margin: 8px auto;
+    padding: 10px 20px;
+    max-width: 350px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-align: center;
+    background: var(--amarillo-paja);
+    border: 3px solid var(--marron-madera);
+    border-radius: 999px;
+    box-shadow: 0 3px 0 var(--marron-madera);
+}
+
+li::before {
+    content: "🐾 ";
+}
+
+/* ===== Enlaces (página de error) ===== */
+a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 24px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    background: var(--verde-hierba);
+    border-bottom: 5px solid var(--verde-oscuro);
+    border-radius: 999px;
+    transition: transform 0.1s, background 0.2s;
+}
+
+a:hover {
+    background: #7cbc5e;
+    transform: translateY(-2px);
+}
+
+/* ===== Pie de página ===== */
+footer {
+    padding: 15px;
+    text-align: center;
+    color: var(--crema);
+    background: var(--marron-oscuro);
+    border-top: 6px solid var(--marron-madera);
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    main {
+        margin: 20px 12px;
+        padding: 20px 15px;
+        width: auto;
+    }
+}

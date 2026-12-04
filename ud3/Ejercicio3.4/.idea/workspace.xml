@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="fb543527-67f5-4172-918a-1bde4092bf1a" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/detalles.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/noEncontrada.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/ejercicio3_3/Controllers/controladorModulos.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/ejercicio3_3/Controllers/controladorModulos.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/ejercicio3_3/Model/Modulo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/ejercicio3_3/Model/Modulo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/index.html" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;danield-odaw1b&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/danield-odaw1b/DanielD_DWES.git&quot;,
+    &quot;accountId&quot;: &quot;60324fa4-06a5-4e02-83e4-f53fd2a025da&quot;
+  }
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.00000000808896" />
+      <entry key="S30" value="1.004127082088617" />
+      <entry key="S60" value="1.256004561383602" />
+      <entry key="M2" value="4.0320315322552736" />
+      <entry key="M5" value="21.361717126261343" />
+      <entry key="M10" value="58.13329712857061" />
+      <entry key="M15" value="93.20570885085898" />
+      <entry key="M30" value="169.15537989879454" />
+      <entry key="H1" value="243.18085169924294" />
+      <entry key="H2" value="297.62461400493606" />
+      <entry key="H4" value="331.1642601959728" />
+      <entry key="D1" value="363.11796136208386" />
+      <entry key="W1" value="369.006225279975" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="3.816683342985746E-79" />
+      <entry key="S2" value="2.4855444395512283E-20" />
+      <entry key="S5" value="1.4393572940302596E-8" />
+      <entry key="S10" value="1.1997321759630382E-4" />
+      <entry key="S30" value="0.04934640436830452" />
+      <entry key="S60" value="0.23666218664821484" />
+      <entry key="M2" value="0.8458766864189942" />
+      <entry key="M5" value="3.8299670865080424" />
+      <entry key="M10" value="8.090750727902384" />
+      <entry key="M15" value="11.378412866870168" />
+      <entry key="M30" value="18.32082163450485" />
+      <entry key="H1" value="25.369539461523118" />
+      <entry key="H2" value="30.724466656359812" />
+      <entry key="H4" value="34.077598999739294" />
+      <entry key="D1" value="37.30222472944401" />
+      <entry key="W1" value="37.89917475768315" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.06425711416600415" />
+      <entry key="MS500" value="0.577542892276792" />
+      <entry key="S2" value="0.8717582395370622" />
+      <entry key="S5" value="0.9465824107040561" />
+      <entry key="S10" value="0.9730375746277382" />
+      <entry key="S30" value="1.0432684664151288" />
+      <entry key="S60" value="1.4837698040570382" />
+      <entry key="M2" value="4.862102415308804" />
+      <entry key="M5" value="25.157427925099128" />
+      <entry key="M10" value="66.18149223126275" />
+      <entry key="M15" value="104.5416008233109" />
+      <entry key="M30" value="187.44047009144174" />
+      <entry key="H1" value="268.52554803786086" />
+      <entry key="H2" value="328.3340805996486" />
+      <entry key="H4" value="365.2335615538489" />
+      <entry key="D1" value="400.41867613275656" />
+      <entry key="W1" value="406.90518098033806" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3KkA2t9dr8yn5HT4lzL7zKIHI8R" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.Application (1).executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/daniel.dario.vazquez/Desktop/DanielVazquez_DWES_ejercicios/ud3/Ejercicio3.4",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="RunManager" selected="Spring Boot.Application (1)">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="ejercicio3_4" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="ejercicio3_4" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Application (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="Ejercicio3_3 (2)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.example.ejercicio3_3.Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="ejercicio3_4" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.example.ejercicio3_4.Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="fb543527-67f5-4172-918a-1bde4092bf1a" name="Changes" comment="" />
+      <created>1792090990523</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1792090990523</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

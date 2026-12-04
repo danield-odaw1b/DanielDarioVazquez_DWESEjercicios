@@ -1,0 +1,360 @@
+/* ==========================================================
+   AULA - estilos para la gestión de alumnos
+   ========================================================== */
+
+:root {
+    --suelo: #b98a57;
+    --mesa: #d9a86a;
+    --mesa-borde: #8a5a2b;
+    --papel: #fff6bf;
+    --linea: #a9c7e6;
+    --margen: #e06c6c;
+    --pizarra: #2f4f3e;
+    --tiza: #f4f1e6;
+    --tinta: #2b2b4a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ---------- Fondo: aula con mesas vistas desde arriba ---------- */
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+    font-family: "Segoe Print", "Comic Sans MS", "Chalkboard SE", cursive;
+    color: var(--tinta);
+    background-color: var(--suelo);
+    background-image:
+        /* huecos verticales entre mesas (color del suelo) */
+        repeating-linear-gradient(90deg,
+            transparent 0 180px,
+            var(--suelo) 180px 230px),
+        /* filas de mesas: suelo / tablero / sombra / suelo */
+        repeating-linear-gradient(180deg,
+            var(--suelo) 0 30px,
+            var(--mesa) 30px 110px,
+            #00000040 110px 118px,
+            var(--suelo) 118px 170px),
+        /* vetas de tarima */
+        repeating-linear-gradient(90deg,
+            #00000000 0 58px,
+            #0000001a 58px 60px);
+    background-attachment: fixed;
+}
+
+/* ---------- Pizarra (cabecera) ---------- */
+header {
+    max-width: 900px;
+    margin: 0 auto 20px;
+    padding: 14px 24px;
+    text-align: center;
+    background: var(--pizarra);
+    border: 10px solid #7a4e24;
+    border-radius: 6px;
+    box-shadow: 0 6px 14px #00000066, inset 0 0 30px #00000066;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--tiza);
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-shadow: 0 0 6px #ffffff55;
+}
+
+/* ---------- Contenido ---------- */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #fffdf0e6;
+    border-radius: 8px;
+    box-shadow: 0 8px 18px #00000055;
+}
+
+footer {
+    max-width: 900px;
+    margin: 20px auto 0;
+    text-align: center;
+}
+
+/* ---------- Enlaces como etiquetas / botones ---------- */
+a {
+    display: inline-block;
+    padding: 6px 14px;
+    color: var(--tinta);
+    text-decoration: none;
+    background: #ffe27a;
+    border: 2px solid #c9a227;
+    border-radius: 6px;
+    box-shadow: 2px 3px 0 #00000033;
+    transition: transform .15s;
+}
+
+a:hover {
+    transform: translateY(-2px) rotate(-1deg);
+}
+
+.gestionarAlumnos a,
+div[clas="gestionarAlumnos"] a {
+    padding: 14px 28px;
+    font-size: 1.3rem;
+}
+
+/* ---------- Mensajes ---------- */
+main > p,
+main > span {
+    margin: 12px 0;
+    padding: 8px 12px;
+    background: #e4f4d8;
+    border-left: 5px solid #5a9a3a;
+    border-radius: 4px;
+}
+
+/* ---------- Formularios y botones ---------- */
+button {
+    font-family: inherit;
+    padding: 5px 12px;
+    cursor: pointer;
+    color: var(--tinta);
+    background: #cfe8ff;
+    border: 2px solid #5a8cc0;
+    border-radius: 6px;
+    box-shadow: 2px 2px 0 #00000033;
+}
+
+button:hover {
+    background: #b5d8fa;
+}
+
+button:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+input {
+    font-family: inherit;
+    padding: 6px 8px;
+    border: 2px solid #8a8a8a;
+    border-radius: 4px;
+    background: #fff;
+}
+
+input:focus {
+    outline: none;
+    border-color: #5a8cc0;
+    box-shadow: 0 0 0 3px #5a8cc055;
+}
+
+/* Buscador */
+main > form[method="get"] {
+    margin: 16px 0;
+}
+
+/* ---------- Tabla: hoja de cuaderno amarillenta ---------- */
+table {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+    background-color: var(--papel);
+    background-image:
+        /* línea roja del margen */
+        linear-gradient(90deg,
+            transparent 46px,
+            var(--margen) 46px 48px,
+            transparent 48px);
+    border: 1px solid #d8c77a;
+    box-shadow: 4px 6px 14px #00000055, inset 0 0 40px #d8b84d55;
+    transform: rotate(-0.5deg);
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--linea);
+}
+
+th {
+    border-bottom: 2px solid var(--margen);
+    background: #ffeb9e66;
+}
+
+/* hueco para el margen rojo en la primera columna */
+th:first-child,
+td:first-child {
+    padding-left: 60px;
+}
+
+td form {
+    display: inline-block;
+    margin: 0 2px;
+}
+
+/* ---------- Alumno inactivo: todo en gris ---------- */
+tr.inactivo td {
+    color: #7c7c7c;
+    background: #d3d3d3;
+    filter: grayscale(1);
+    text-decoration: line-through;
+    text-decoration-color: #999;
+}
+
+tr.inactivo td:last-child {
+    text-decoration: none;
+}
+
+tr.inactivo a,
+tr.inactivo button {
+    filter: grayscale(1);
+    opacity: .7;
+}
+
+/* ---------- Página de detalles ---------- */
+main > p:not([th\:if]) {
+    font-size: 1.05rem;
+}
+
+/* ---------- Página de error ---------- */
+header:has(+ main > p) h1 {
+    font-size: 1.6rem;
+}
+
+/* ==========================================================
+   FORMULARIO NUEVO ALUMNO
+   ========================================================== */
+main:has(form[action$="/alumnos/nuevo"]) {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+form[action$="/alumnos/nuevo"] {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+form[action$="/alumnos/nuevo"] label {
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+form[action$="/alumnos/nuevo"] p {
+    margin: 0;
+    color: #b02a2a;
+    font-size: .9rem;
+}
+
+form[action$="/alumnos/nuevo"] button {
+    margin-top: 14px;
+    align-self: flex-start;
+}
+
+main > form[action$="/alumnos/nuevo"] ~ a {
+    margin-top: 16px;
+}
+
+/* ---------- Pirámide egipcia (se va construyendo) ---------- */
+form[action$="/alumnos/nuevo"]::before {
+    content: "";
+    position: fixed;
+    right: 80px;
+    bottom: 150px;
+    width: 220px;
+    height: 140px;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, transparent 50%, #00000030 50%),
+        repeating-linear-gradient(180deg, transparent 0 19px, #78501499 19px 21px),
+        repeating-linear-gradient(90deg, transparent 0 39px, #78501466 39px 41px),
+        #e3bd5e;
+    clip-path: polygon(50% 0, 50% 0, 100% 100%, 0 100%);
+    animation: montarPiramide 6s ease-in-out infinite alternate;
+}
+
+@keyframes montarPiramide {
+    from {
+        clip-path: polygon(30% 62%, 70% 62%, 100% 100%, 0 100%);
+    }
+    to {
+        clip-path: polygon(50% 0, 50% 0, 100% 100%, 0 100%);
+    }
+}
+
+/* ---------- Gente moviendo los bloques (detrás) ---------- */
+form[action$="/alumnos/nuevo"]::after {
+    content: "";
+    position: fixed;
+    right: 40px;
+    bottom: 20px;
+    width: 320px;
+    height: 120px;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-size:
+        28px 28px, 28px 28px, 28px 28px,                 /* bloques  */
+        24px 24px, 24px 24px, 24px 24px,                 /* cabezas  */
+        18px 36px, 18px 36px, 18px 36px;                 /* cuerpos  */
+    background-image:
+        /* bloques de piedra */
+        linear-gradient(#d9b45a, #d9b45a),
+        linear-gradient(#caa24a, #caa24a),
+        linear-gradient(#e0bd66, #e0bd66),
+        /* cabezas */
+        radial-gradient(circle at 12px 12px, #8d5a3b 10px, transparent 11px),
+        radial-gradient(circle at 12px 12px, #c68642 10px, transparent 11px),
+        radial-gradient(circle at 12px 12px, #e0ac69 10px, transparent 11px),
+        /* cuerpos */
+        linear-gradient(#c0392b, #c0392b),
+        linear-gradient(#2e86c1, #2e86c1),
+        linear-gradient(#27ae60, #27ae60);
+    background-position:
+        0 56px, 90px 56px, 170px 56px,
+        20px 44px, 100px 44px, 180px 44px,
+        23px 70px, 103px 70px, 183px 70px;
+    animation: moverBloques 3s ease-in-out infinite alternate;
+}
+
+@keyframes moverBloques {
+    0% {
+        background-position:
+            0 56px, 90px 56px, 170px 56px,
+            20px 44px, 100px 44px, 180px 44px,
+            23px 70px, 103px 70px, 183px 70px;
+    }
+    50% {
+        background-position:
+            40px 30px, 130px 14px, 210px 40px,
+            20px 40px, 100px 40px, 180px 40px,
+            23px 66px, 103px 66px, 183px 66px;
+    }
+    100% {
+        background-position:
+            80px 4px, 190px 0px, 280px 20px,
+            20px 44px, 100px 44px, 180px 44px,
+            23px 70px, 103px 70px, 183px 70px;
+    }
+}
+
+@media (max-width: 900px) {
+    form[action$="/alumnos/nuevo"]::before,
+    form[action$="/alumnos/nuevo"]::after {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    form[action$="/alumnos/nuevo"]::before,
+    form[action$="/alumnos/nuevo"]::after {
+        animation: none;
+    }
+}

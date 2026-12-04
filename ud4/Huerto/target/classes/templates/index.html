@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lista de plantas</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="pagina-lista">
+    <header>
+        <h1>EL HUERTO DE BATE GALÁCTICO</h1>
+    </header>
+    <main>
+        <p class="error" th:if="${error != null}" th:text="${error}"></p>
+        <p class="mensaje" th:if="${mensaje}" th:text="${mensaje}"></p>
+        <table class="huerto">
+            <tr class="cabecera">
+                <th>NOMBRE:</th>
+                <th>Nº EJEMPLARES:</th>
+                <th>COSECHAJE:</th>
+            </tr>
+            <tr class="planta" th:each="planta : ${lista}">
+                <td class="planta-nombre" th:text="${planta.nombre}"></td>
+                <td class="planta-ejemplares" th:text="${planta.ejemplares}"></td>
+                <td class="planta-cosechar">
+                    <form th:method="post" th:action="@{/plantas/{id}/cosechar(id=${planta.id})}">
+                        <button class="boton-cosechar" type="submit" th:disabled="${planta.ejemplares <= 0}">COSECHAR</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </main>
+    <footer>
+        <a class="boton-nueva" th:href="@{/plantas/nueva}">AÑADIR NUEVA PLANTA</a>
+    </footer>
+</body>
+</html>

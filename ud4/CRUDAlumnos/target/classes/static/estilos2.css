@@ -1,0 +1,27 @@
+body {
+    background-color: lightslategray;
+}
+.gestionarAlumnos {
+    border: 2px gray;
+    background-color: lightgrey;
+    border-radius: 15px;
+}
+
+table {
+    gap: 5px;
+    background-color: lightgrey;
+}
+
+tr.inactivo td {
+    background-color: lightgray;
+    color: slategray;
+}
+
+button {
+    background-color: blue;
+    color: white;
+}
+
+form {
+    gap: 15px;
+}

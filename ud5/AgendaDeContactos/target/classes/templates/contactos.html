@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de contactos</title>
+</head>
+<body>
+    <header>
+        <h1>LISTA DE CONTACTOS: </h1>
+        <br>
+        <h2 th:text="'Ocupados: ' + ${lista.size()}"></h2>
+    </header>
+    <main>
+        <form method="get" th:action="@{/contactos/nuevo}">
+            <span>Agregar nuevo contacto:</span>
+            <button type="submit">Formulario</button>
+        </form>
+        <br>
+        <div th:if="${lista.isEmpty()}">
+            <p class="listaVacia">No hay contactos que mostrar</p>
+        </div>
+        <table th:if="${!lista.isEmpty()}">
+            <tr>
+                <th>NOMBRE</th>
+                <th>EMAIL</th>
+                <th>TELÉFONO</th>
+                <th>FAVORITO</th>
+            </tr>
+            <tr th:each="contacto : ${lista}">
+                <td th:text="${contacto.nombre}"></td>
+                <td th:text="${contacto.email}"></td>
+                <td th:text="${contacto.telefono}"></td>
+                <td th:text="${contacto.favorito}"></td>
+            </tr>
+        </table>
+    </main>
+    <footer>
+        <p th:text="'Copyright: Copyleft    VoltioZ & Co'"></p>
+    </footer>
+</body>
+</html>

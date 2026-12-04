@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Casita</title>
+    <link rel="stylesheet" href="/granja.css" />
+</head>
+<body>
+    <header>
+        <h1>LA GRANJA DE HÉCTOR</h1>
+    </header>
+    <main>
+        <h2>CREAR UN NUEVO ANIMAL:</h2>
+        <p th:if="${mensaje}" th:text="${mensaje}"></p>
+        <form method="post" th:action="@{/animal}" th:object="${nuevoAnimal}">
+            <label for="nombre">Nombre del animal</label>
+            <br/>
+            <input type="text" id="nombre" th:field="*{nombre}"/>
+            <span th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+            <br/>
+            <button type="submit">Crear nuevo</button>
+        </form>
+
+        <h2>LISTADO DE ANIMALES:</h2>
+        <ul th:each="animal : ${lista}">
+            <li th:text="${animal.nombre}"></li>
+        </ul>
+    </main>
+     <footer>
+         <p>Todos los derechos reservados</p>
+     </footer>
+</body>
+</html>
