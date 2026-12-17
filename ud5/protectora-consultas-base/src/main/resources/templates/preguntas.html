@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('Preguntas')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main>
+    <h1>Preguntas sobre la protectora</h1>
+    <p class="sub" th:text="${correctas} + ' de ' + ${#lists.size(preguntas)} + ' respuestas correctas'"></p>
+
+    <table>
+        <thead>
+            <tr><th></th><th>Pregunta</th><th>Esperado</th><th>Obtenido</th><th></th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${preguntas}">
+                <td th:text="${p.id}"></td>
+                <td>
+                    <span th:text="${p.enunciado}"></span>
+                    <span th:if="${p.nombres != null}"><br><span class="mono detalle" th:text="${p.nombres}"></span></span>
+                </td>
+                <td class="nw" th:text="${p.esperado}"></td>
+                <td class="nw">
+                    <span th:if="${p.respondida}" th:text="${p.obtenido}"></span>
+                    <span th:unless="${p.respondida}" class="pendiente">sin responder</span>
+                </td>
+                <td>
+                    <span th:if="${p.respondida and p.correcta}" class="si">✓</span>
+                    <span th:if="${p.respondida and !p.correcta}" class="no">✗</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>P20 · Modificar datos</h2>
+    <p>Marca como esterilizadas todas las fichas que aún no lo están y devuelve cuántas has modificado.
+       La primera vez debe dar <b>17</b>; si se repite, 0.</p>
+    <form method="post" th:action="@{/preguntas/esterilizar}"><button type="submit">Esterilizar fichas</button></form>
+    <p th:if="${modificadas != null}">Fichas modificadas: <b th:text="${modificadas}"></b></p>
+    <p class="sub">Para repetir la prueba: <code>docker compose down -v</code> y <code>docker compose up -d</code>.</p>
+</main>
+</body>
+</html>

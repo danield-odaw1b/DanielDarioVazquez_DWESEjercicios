@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <title th:text="${titulo} + ' · Protectora'">Protectora</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+<nav th:fragment="menu" class="menu">
+    <a th:href="@{/}">Inicio</a>
+    <a th:href="@{/preguntas}">Preguntas</a>
+    <a href="http://localhost:8081/?server=mariadb&amp;username=protectora&amp;db=protectora" target="_blank">Adminer</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('Inicio')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main>
+    <h1>Protectora · Consultas</h1>
+    <ul class="inicio">
+        <li><a th:href="@{/preguntas}">Preguntas</a>: muestra qué consultas dan ya el resultado esperado.</li>
+        <li><a href="http://localhost:8081/?server=mariadb&amp;username=protectora&amp;db=protectora" target="_blank">Adminer</a>
+            · servidor <code>mariadb</code>, usuario <code>protectora</code>, contraseña <code>protectora</code>, base de datos <code>protectora</code></li>
+    </ul>
+</main>
+</body>
+</html>

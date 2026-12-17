@@ -1,7 +1,6 @@
 package com.dwes.protectora.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
 
 import java.util.List;
 

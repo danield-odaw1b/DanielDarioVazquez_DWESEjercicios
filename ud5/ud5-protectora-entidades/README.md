@@ -25,15 +25,12 @@ encajen con las tablas de la base de datos.
 
 
 # RESPUESTA A LAS PREGUNTAS:
-## 1. En la relación entre Animal y Voluntario, ¿qué clase es el lado propietario y qué consecuencia tiene
-   eso para la tabla animal_voluntario? ¿Qué pasaría si escribieras la configuración de la tabla en las dos
-   clases?
+## 1. En la relación entre Animal y Voluntario, ¿qué clase es el lado propietario y qué consecuencia tiene eso para la tabla animal_voluntario? ¿Qué pasaría si escribieras la configuración de la tabla en las dos clases?
    Animal es la clase propietaria, ya que si borras un Voluntario, la fila intermedia se mantiene, pero si borras el animal,
    se borra esa fila concreta en la tabla animal_voluntario. Si escribes la configuración en ambas tablas te daría un error 
    cada vez que quisieses borrar alguna de las entidades, ya sea un animal o un voluntario.
 
-## 2. Cuando a un animal con ficha le asignas ficha = null y se guarda, ¿qué sentencias SQL se ejecutan?
-  ¿Qué quedaría en la tabla ficha si no hubieras configurado lo necesario para ello?
+## 2. Cuando a un animal con ficha le asignas ficha = null y se guarda, ¿qué sentencias SQL se ejecutan? ¿Qué quedaría en la tabla ficha si no hubieras configurado lo necesario para ello?
    
    
 
